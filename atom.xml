@@ -9,7 +9,20 @@
   <link href="https://yan-kang23.github.io/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, Yan-kang</rights>
   <title>个人博客</title>
-  <updated>2026-12-16T04:30:02.914Z</updated>
+  <updated>2026-12-16T07:00:06.551Z</updated>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
+    <category term="Hexo" scheme="https://yan-kang23.github.io/tags/Hexo/"/>
+    <category term="技术" scheme="https://yan-kang23.github.io/tags/%E6%8A%80%E6%9C%AF/"/>
+    <id>https://yan-kang23.github.io/posts/Langchain-frame/</id>
+    <link href="https://yan-kang23.github.io/posts/Langchain-frame/"/>
+    <published>2026-12-16T06:53:17.000Z</published>
+    <title>langchain框架</title>
+    <updated>2026-12-16T07:00:06.551Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Yan-kang</name>
@@ -24,7 +37,7 @@
 </blockquote>]]>
     </summary>
     <title>用 Hexo 搭一个技术博客：完整笔记</title>
-    <updated>2026-12-16T04:30:02.914Z</updated>
+    <updated>2026-12-16T04:57:28.376Z</updated>
   </entry>
   <entry>
     <author>

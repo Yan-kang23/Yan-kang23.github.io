@@ -16,7 +16,7 @@
 <meta property="og:description" content="用 Hexo 搭一个技术博客：完整笔记 目标：有一个能长期写、维护成本接近零、顺带给简历加分的个人技术站。技术栈：Hexo（Node.js 静态生成）+ GitHub（版本管理）+ Cloudflare Pages &#x2F; GitHub Pages（托管）。成本：0 元起，域名另算。全程约 40 分钟，卡住基本都在装依赖那一步。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-15T09:17:11.000Z">
-<meta property="article:modified_time" content="2026-12-16T04:30:02.914Z">
+<meta property="article:modified_time" content="2026-12-16T04:57:28.376Z">
 <meta property="article:author" content="Yan-kang">
 <meta property="article:tag" content="Hexo">
 <meta name="twitter:card" content="summary">
@@ -391,7 +391,7 @@
 
 <p>文件名随便起，<strong>不影响链接</strong>（链接取的是 front-matter 里的 <code>title</code>）。但建议用英文、不带空格，避免命令行里中文路径的麻烦。</p>
 <h3 id="第-2-步・补-front-matter（这一步最容易漏）"><a href="#第-2-步・补-front-matter（这一步最容易漏）" class="headerlink" title="第 2 步・补 front-matter（这一步最容易漏）"></a>第 2 步・补 front-matter（这一步最容易漏）</h3><p>用编辑器打开文件，<strong>在最开头加</strong>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: 文章标题</span><br><span class="line">date: 2026-12-16 11:20:00</span><br><span class="line">tags:</span><br><span class="line">  - 标签A</span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">（原文正文从这里开始，不要动）</span><br></pre></td></tr></table></figure>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: 文章标题</span><br><span class="line">date: 2026-12-16 11:20:00</span><br><span class="line">tags:</span><br><span class="line"><span class="section">  - 标签A</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line">（原文正文从这里开始，不要动）</span><br></pre></td></tr></table></figure>
 
 <p>注意几点：</p>
 <ul>
@@ -401,27 +401,27 @@
 </ul>
 <p>这一步就是你上次踩的坑：《技术博客搭建笔记》当时没有 front-matter，<code>hexo g</code> 只报一行 <code>YAMLException</code> 然后<strong>静默跳过</strong>这篇，构建看起来还是成功的，但线上没这篇文章。所以加完 front-matter 后，务必确认构建日志里有 <code>Generated: 年/月/日/你的标题/index.html</code>。</p>
 <h3 id="第-3-步・处理图片（如果有）"><a href="#第-3-步・处理图片（如果有）" class="headerlink" title="第 3 步・处理图片（如果有）"></a>第 3 步・处理图片（如果有）</h3><p>你现在没开 <code>post_asset_folder</code>，所以图片统一放 <code>source\images\</code>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">New-Item -ItemType Directory -Path &quot;D:\HEXOBLOG\blog\source\images&quot; -Force</span><br><span class="line">Copy-Item &quot;D:\某处\pic.png&quot; &quot;D:\HEXOBLOG\blog\source\images\pic.png&quot;</span><br></pre></td></tr></table></figure>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">New-Item</span> <span class="literal">-ItemType</span> Directory <span class="literal">-Path</span> <span class="string">&quot;D:\HEXOBLOG\blog\source\images&quot;</span> <span class="literal">-Force</span></span><br><span class="line"><span class="built_in">Copy-Item</span> <span class="string">&quot;D:\某处\pic.png&quot;</span> <span class="string">&quot;D:\HEXOBLOG\blog\source\images\pic.png&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p>正文里写 <code>![](/images/pic.png)</code>，用<strong>根路径</strong>（开头带 <code>/</code>），不要写相对路径或本地绝对路径。外链图床的图片直接用完整 <code>https://</code> 地址即可。</p>
-<h3 id="第-4-步・构建前先-clean"><a href="#第-4-步・构建前先-clean" class="headerlink" title="第 4 步・构建前先 clean"></a>第 4 步・构建前先 clean</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">cd D:\HEXOBLOG\blog</span><br><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br></pre></td></tr></table></figure>
+<h3 id="第-4-步・构建前先-clean"><a href="#第-4-步・构建前先-clean" class="headerlink" title="第 4 步・构建前先 clean"></a>第 4 步・构建前先 clean</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> D:\HEXOBLOG\blog</span><br><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br></pre></td></tr></table></figure>
 
 <p><code>clean</code> 不是可选项。Hexo 有 <code>db.json</code> 缓存，删改文章后不清缓存，会出现新旧文章混杂、改了没生效的问题。</p>
 <h3 id="第-5-步・确认构建结果"><a href="#第-5-步・确认构建结果" class="headerlink" title="第 5 步・确认构建结果"></a>第 5 步・确认构建结果</h3><p>在 <code>generate</code> 的输出里找这两行：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">INFO  Generated: 2026/12/16/your-title/index.html</span><br><span class="line">INFO  Generated: content.json</span><br></pre></td></tr></table></figure>
 
 <p>没有你的文章那一行，就是 front-matter 有问题，回去检查第 2 步。</p>
-<h3 id="第-6-步・部署并验证"><a href="#第-6-步・部署并验证" class="headerlink" title="第 6 步・部署并验证"></a>第 6 步・部署并验证</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx hexo deploy</span><br></pre></td></tr></table></figure>
+<h3 id="第-6-步・部署并验证"><a href="#第-6-步・部署并验证" class="headerlink" title="第 6 步・部署并验证"></a>第 6 步・部署并验证</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx hexo deploy</span><br></pre></td></tr></table></figure>
 
 <p>输出里出现 <code>To https://github.com/Yan-kang23/...git</code> 和 <code>master -&gt; master</code> 才算成功。然后打开 <code>https://yan-kang23.github.io/</code> 核对。</p>
 <hr>
 <h3 id="注意"><a href="#注意" class="headerlink" title="注意"></a>注意</h3><p>**部署报 <code>Recv failure: Connection was reset</code>**：git 的 GitHub 代理丢了，重跑一次 <code>hexo deploy</code> 通常就好；反复失败就执行</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.https://github.com.proxy http://127.0.0.1:7897</span><br></pre></td></tr></table></figure>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git config <span class="literal">--global</span> http.https://github.com.proxy http://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">7897</span></span><br></pre></td></tr></table></figure>
 
 <p><strong>想先写草稿、暂不发布</strong>：<code>npx hexo new draft &quot;标题&quot;</code> 会存到 <code>source\_drafts\</code>，<code>hexo g</code> 不会输出它；本地想看加 <code>npx hexo server --draft</code>，想正式发布执行 <code>npx hexo publish &quot;标题&quot;</code> 移到 <code>_posts</code>。</p>
 <p><strong>一次写完好几篇再一起发</strong>：全部放进 <code>_posts</code> 后跑一遍 clean → generate → deploy 就行，不用逐篇部署。</p>
 <p><strong>日常最省事的做法</strong>：在项目根目录建个 <code>deploy.ps1</code>：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br><span class="line">npx hexo deploy</span><br></pre></td></tr></table></figure>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br><span class="line">npx hexo deploy</span><br></pre></td></tr></table></figure>
 
 <p>以后打开 PowerShell 敲 <code>.\deploy.ps1</code> 就完事。</p>
 <h2 id="十一、域名与-HTTPS"><a href="#十一、域名与-HTTPS" class="headerlink" title="十一、域名与 HTTPS"></a>十一、域名与 HTTPS</h2><ol>
@@ -636,6 +636,15 @@
   
 <nav id="article-nav">
   
+    <a href="/posts/Langchain-frame/" id="article-nav-newer" class="article-nav-link-wrap">
+      <i class="icon-circle-left"></i>
+      <div class="article-nav-title">
+        
+          langchain框架
+        
+      </div>
+    </a>
+  
   
     <a href="/2026/12/15/hello-world/" id="article-nav-older" class="article-nav-link-wrap">
       <div class="article-nav-title">Hello World</div>
@@ -765,6 +774,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">Hexo</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">技术</a>
               </li>
             
             <div class="clearfix"></div>
