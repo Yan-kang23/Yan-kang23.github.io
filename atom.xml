@@ -9,19 +9,114 @@
   <link href="https://yan-kang23.github.io/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, Yan-kang</rights>
   <title>个人博客</title>
-  <updated>2026-12-16T07:00:06.551Z</updated>
+  <updated>2026-12-16T07:17:03.785Z</updated>
   <entry>
     <author>
       <name>Yan-kang</name>
     </author>
     <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
-    <category term="Hexo" scheme="https://yan-kang23.github.io/tags/Hexo/"/>
-    <category term="技术" scheme="https://yan-kang23.github.io/tags/%E6%8A%80%E6%9C%AF/"/>
+    <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
+    <category term="学习笔记" scheme="https://yan-kang23.github.io/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    <category term="RAG" scheme="https://yan-kang23.github.io/tags/RAG/"/>
+    <id>https://yan-kang23.github.io/posts/langchain-06-memory-rag/</id>
+    <link href="https://yan-kang23.github.io/posts/langchain-06-memory-rag/"/>
+    <published>2026-12-16T09:30:00.000Z</published>
+    <summary>
+      <![CDATA[<p>最后一篇写两件事：让 Agent “记住”之前说过什么，以及让它能回答知识库里才有答案的问题。前者是上下文记忆，后者是 RAG。它们解决的是同一类焦虑——<strong>模型的脑子里没有你的东西</strong>。</p>
+<blockquote>
+<p>系列目录：<a h]]>
+    </summary>
+    <title>LangChain 1.2 入门笔记（六）：上下文记忆与 RAG</title>
+    <updated>2026-12-16T07:17:03.785Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
+    <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
+    <category term="学习笔记" scheme="https://yan-kang23.github.io/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    <id>https://yan-kang23.github.io/posts/langchain-05-agent/</id>
+    <link href="https://yan-kang23.github.io/posts/langchain-05-agent/"/>
+    <published>2026-12-16T08:48:00.000Z</published>
+    <summary>
+      <![CDATA[<p>上一篇手写了那个 <code>while True</code> 的工具循环，现在可以删掉了——<code>create_agent</code> 一行就能替掉它。这一篇讲 Agent 怎么建、怎么调、怎么输出结构化结果，以及中间件这个 1.x 最值得学的新机制。</p>]]>
+    </summary>
+    <title>LangChain 1.2 入门笔记（五）：Agent 与中间件</title>
+    <updated>2026-12-16T07:16:04.103Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
+    <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
+    <category term="学习笔记" scheme="https://yan-kang23.github.io/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    <id>https://yan-kang23.github.io/posts/langchain-04-tools/</id>
+    <link href="https://yan-kang23.github.io/posts/langchain-04-tools/"/>
+    <published>2026-12-16T08:05:00.000Z</published>
+    <summary>
+      <![CDATA[<p>模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、<code>@tool</code> 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。</p]]>
+    </summary>
+    <title>LangChain 1.2 入门笔记（四）：Tools，让模型能真正动手</title>
+    <updated>2026-12-16T07:15:07.970Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
+    <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
+    <category term="学习笔记" scheme="https://yan-kang23.github.io/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    <id>https://yan-kang23.github.io/posts/langchain-03-prompts/</id>
+    <link href="https://yan-kang23.github.io/posts/langchain-03-prompts/"/>
+    <published>2026-12-16T07:32:00.000Z</published>
+    <summary>
+      <![CDATA[<p>模型能调通了，接下来要解决的是”怎么把话说清楚”和”怎么让模型按格式回话”。前者靠消息机制和提示词模板，后者靠结构化输出。这一篇把两块合在一起讲，因为它们在实战里几乎总是成对出现。</p>
+<blockquote>
+<p>系列目录：<a href="/posts/Langc]]>
+    </summary>
+    <title>LangChain 1.2 入门笔记（三）：消息、提示词模板与结构化输出</title>
+    <updated>2026-12-16T07:14:30.854Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
+    <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
+    <category term="学习笔记" scheme="https://yan-kang23.github.io/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    <id>https://yan-kang23.github.io/posts/langchain-02-models/</id>
+    <link href="https://yan-kang23.github.io/posts/langchain-02-models/"/>
+    <published>2026-12-16T07:10:00.000Z</published>
+    <summary>
+      <![CDATA[<p>模型调用是 LangChain 的地基。这一篇把四件事讲透：怎么创建模型对象、<code>invoke</code> 的三种输入怎么写、返回值里到底有什么、以及流式&#x2F;批量&#x2F;异步怎么用。最后顺手把 LangSmith 接上——后面写 Agent 的时候你会]]>
+    </summary>
+    <title>LangChain 1.2 入门笔记（二）：模型的创建与调用</title>
+    <updated>2026-12-16T07:14:04.364Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
+    <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
+    <category term="学习笔记" scheme="https://yan-kang23.github.io/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
     <id>https://yan-kang23.github.io/posts/Langchain-frame/</id>
     <link href="https://yan-kang23.github.io/posts/Langchain-frame/"/>
     <published>2026-12-16T06:53:17.000Z</published>
-    <title>langchain框架</title>
-    <updated>2026-12-16T07:00:06.551Z</updated>
+    <summary>
+      <![CDATA[<p>最近在系统学 LangChain，跟着一套 2026 版的课程把十个章节过了一遍。课件是幻灯片，代码夹在图文里、还带行号，直接看很费劲，所以我边学边重写成了能跑的示例，整理成这个系列。</p>
+<p>这一篇先不写代码，把三个问题说清楚：LangChain 到底解决什么问题、]]>
+    </summary>
+    <title>LangChain 1.2 入门笔记（一）：框架定位、版本演进与学习路线</title>
+    <updated>2026-12-16T07:13:27.592Z</updated>
   </entry>
   <entry>
     <author>
