@@ -152,6 +152,376 @@
           <div id="js-content" class="content-ll">
             
   
+    <article id="post-技术博客搭建笔记" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/15/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E7%AC%94%E8%AE%B0/">用 Hexo 搭一个技术博客：完整笔记</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/15/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E7%AC%94%E8%AE%B0/" class="archive-article-date">
+  	<time datetime="2026-12-15T09:17:11.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-15</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <h1 id="用-Hexo-搭一个技术博客：完整笔记"><a href="#用-Hexo-搭一个技术博客：完整笔记" class="headerlink" title="用 Hexo 搭一个技术博客：完整笔记"></a>用 Hexo 搭一个技术博客：完整笔记</h1><blockquote>
+<p>目标：有一个能长期写、维护成本接近零、顺带给简历加分的个人技术站。<br>技术栈：Hexo（Node.js 静态生成）+ GitHub（版本管理）+ Cloudflare Pages &#x2F; GitHub Pages（托管）。<br>成本：0 元起，域名另算。全程约 40 分钟，卡住基本都在装依赖那一步。</p>
+</blockquote>
+<hr>
+<h2 id="一、为什么是-Hexo"><a href="#一、为什么是-Hexo" class="headerlink" title="一、为什么是 Hexo"></a>一、为什么是 Hexo</h2><p>Hexo 是 Node.js 写的静态博客生成器，2013 年至今仍是中文技术圈用得最多的那一个。它的真实优势不是”快”，而是<strong>主题和插件的丰富度</strong>：NexT、Butterfly、Fluid、安知鱼这些主题开箱就能看，配置项是全中文的，遇到问题搜到的答案大概率是同一套方案。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>上手难度</th>
+<th>生成速度</th>
+<th>主题生态</th>
+<th>适合谁</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hexo</strong></td>
+<td>低（会 npm 即可）</td>
+<td>中，千篇文章约 10–30 秒</td>
+<td>最丰富，中文主题多</td>
+<td>中文技术博客、想省事又要好看</td>
+</tr>
+<tr>
+<td>Hugo</td>
+<td>低</td>
+<td>快，千篇约 1–3 秒</td>
+<td>多但英文为主，改样式要动 Go 模板</td>
+<td>文章量极大、在意构建速度</td>
+</tr>
+<tr>
+<td>Astro &#x2F; Next.js</td>
+<td>中高</td>
+<td>中</td>
+<td>少，要自己搭</td>
+<td>想当作品集、顺便练前端</td>
+</tr>
+</tbody></table>
+<p>Hexo 的代价说清楚：它本质是”每次构建全量重新生成”，文章攒到上千篇时 <code>hexo g</code> 会明显变慢；另外主题、插件、渲染器的版本互相耦合，升级 Node 时偶发兼容问题。对个人博客来说，这两点在写满 500 篇之前都不是问题。</p>
+<hr>
+<h2 id="二、环境准备"><a href="#二、环境准备" class="headerlink" title="二、环境准备"></a>二、环境准备</h2><h3 id="2-1-装-Node-js"><a href="#2-1-装-Node-js" class="headerlink" title="2.1 装 Node.js"></a>2.1 装 Node.js</h3><p>去 <a target="_blank" rel="noopener" href="https://nodejs.org/">nodejs.org</a> 下 <strong>LTS 版</strong>（20.x 或 22.x），装完验证：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">node <span class="literal">-v</span></span><br><span class="line">npm <span class="literal">-v</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>Hexo 7 要求 Node ≥ 14，但实际建议 20 LTS。<strong>不要用 Node 25+ 的非 LTS 版</strong>，<code>hexo-renderer-marked</code> 这类原生依赖容易编译失败。</p>
+</blockquote>
+<h3 id="2-2-装-Git"><a href="#2-2-装-Git" class="headerlink" title="2.2 装 Git"></a>2.2 装 Git</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">winget install Git.Git</span><br><span class="line">git <span class="literal">--version</span></span><br><span class="line">git config <span class="literal">--global</span> user.name <span class="string">&quot;你的名字&quot;</span></span><br><span class="line">git config <span class="literal">--global</span> user.email <span class="string">&quot;你的邮箱&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-3-换-npm-源（国内必做）"><a href="#2-3-换-npm-源（国内必做）" class="headerlink" title="2.3 换 npm 源（国内必做）"></a>2.3 换 npm 源（国内必做）</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm config <span class="built_in">set</span> registry https://registry.npmmirror.com</span><br></pre></td></tr></table></figure>
+
+<p>不换源的话 <code>npm install</code> 可能停在某个包上十几分钟，甚至超时失败——这是 Hexo 搭建过程中最常见的卡点，不是你的问题。</p>
+<hr>
+<h2 id="三、初始化站点"><a href="#三、初始化站点" class="headerlink" title="三、初始化站点"></a>三、初始化站点</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm install <span class="literal">-g</span> hexo<span class="literal">-cli</span></span><br><span class="line">hexo <span class="literal">-v</span></span><br></pre></td></tr></table></figure>
+
+<p>然后在你想放代码的目录（比如 <code>D:\code</code>）执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hexo init myblog</span><br><span class="line"><span class="built_in">cd</span> myblog</span><br><span class="line">npm install</span><br></pre></td></tr></table></figure>
+
+<p><code>hexo init</code> 会自动拉一套骨架 + 默认的 landscape 主题并装好依赖，慢是正常的（要下几百个包）。完成后目录长这样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">myblog/</span><br><span class="line">├── _config.yml          # 站点主配置</span><br><span class="line">├── _config.landscape.yml</span><br><span class="line">├── package.json</span><br><span class="line">├── scaffolds/           # 新建文章的模板</span><br><span class="line">├── source/</span><br><span class="line">│   ├── _posts/          # 所有文章 markdown</span><br><span class="line">│   ├── _drafts/         # 草稿</span><br><span class="line">│   └── about/           # 关于页</span><br><span class="line">├── themes/              # 主题，landscape 是默认的</span><br><span class="line">└── public/              # 构建产物，别提交</span><br></pre></td></tr></table></figure>
+
+<p>先跑一次看看能不能起来：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo server</span><br></pre></td></tr></table></figure>
+
+<p>访问 <a target="_blank" rel="noopener" href="http://localhost:4000/">http://localhost:4000</a> 。能看到默认的 landscape 主题就说明环境没问题，接下来全部是配置。</p>
+<hr>
+<h2 id="四、配置-config-yml"><a href="#四、配置-config-yml" class="headerlink" title="四、配置 _config.yml"></a>四、配置 <code>_config.yml</code></h2><p>只改这些，其余先别动。注释里写的是<strong>改错的后果</strong>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 站点信息</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">某某的技术笔记</span></span><br><span class="line"><span class="attr">subtitle:</span> <span class="string">&#x27;记录写过的代码和踩过的坑&#x27;</span></span><br><span class="line"><span class="attr">description:</span> <span class="string">&#x27;交通运输工程出身，现在写代码&#x27;</span></span><br><span class="line"><span class="attr">keywords:</span> <span class="string">技术笔记,后端,工具</span></span><br><span class="line"><span class="attr">author:</span> <span class="string">你的名字</span></span><br><span class="line"><span class="attr">language:</span> <span class="string">zh-CN</span></span><br><span class="line"><span class="attr">timezone:</span> <span class="string">&#x27;Asia/Shanghai&#x27;</span>      <span class="comment"># 不设的话构建机按 UTC 算，日期会差一天</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># URL（上线前必须改成真实域名，结尾要有斜杠）</span></span><br><span class="line"><span class="attr">url:</span> <span class="string">https://your-domain.com</span></span><br><span class="line"><span class="attr">root:</span> <span class="string">/</span></span><br><span class="line"><span class="attr">permalink:</span> <span class="string">posts/:abbrlink/</span>     <span class="comment"># 中文标题直接做 URL 会被编码成一串 %E4，很难看</span></span><br><span class="line"><span class="attr">permalink_defaults:</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 目录</span></span><br><span class="line"><span class="attr">source_dir:</span> <span class="string">source</span></span><br><span class="line"><span class="attr">public_dir:</span> <span class="string">public</span></span><br></pre></td></tr></table></figure>
+
+<p>关于 <code>permalink</code>：默认的 <code>:year/:month/:day/:title/</code> 在中文标题下会生成 <code>https://xxx.com/2026/12/15/用%20Hexo%20搭博客/</code> 这种链接，复制到微信里就断了。解决办法是装 <code>abbrlink</code> 生成短哈希（见第八节），或者手动在每篇 front-matter 里写 <code>permalink:</code>。</p>
+<hr>
+<h2 id="五、换主题"><a href="#五、换主题" class="headerlink" title="五、换主题"></a>五、换主题</h2><p>默认 landscape 能用但不好看。两个主流选择：</p>
+<ul>
+<li><strong>NexT</strong>：最稳，文档最全，配置项克制，适合”我只想写文章”。</li>
+<li><strong>Butterfly</strong>：视觉最好看，功能最多（轮播、卡片、评论、相册），配置项多到需要读文档。</li>
+</ul>
+<p>以 <strong>NexT</strong> 为例：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/next<span class="literal">-theme</span>/hexo<span class="literal">-theme-next</span> themes/next</span><br></pre></td></tr></table></figure>
+
+<p>然后在 <code>_config.yml</code> 里：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">theme:</span> <span class="string">next</span></span><br></pre></td></tr></table></figure>
+
+<p>NexT 8 支持把主题配置抽出来，<strong>强烈建议做这一步</strong>——否则以后更新主题会把你的配置全冲掉：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Copy-Item</span> themes/next/_config.yml _config.next.yml</span><br></pre></td></tr></table></figure>
+
+<p>之后所有主题相关配置都写在项目根目录的 <code>_config.next.yml</code> 里，<code>themes/</code> 目录整个交给 git 忽略或作为 submodule 管理。</p>
+<p><code>_config.next.yml</code> 里值得先改的几项：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 选一个方案（四选一，取消注释即可）</span></span><br><span class="line"><span class="attr">scheme:</span> <span class="string">Gemini</span>          <span class="comment"># Muse / Mist / Pisces / Gemini</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 菜单</span></span><br><span class="line"><span class="attr">menu:</span></span><br><span class="line">  <span class="attr">home:</span> <span class="string">/</span> <span class="string">||</span> <span class="string">fa</span> <span class="string">fa-home</span></span><br><span class="line">  <span class="attr">archives:</span> <span class="string">/archives/</span> <span class="string">||</span> <span class="string">fa</span> <span class="string">fa-archive</span></span><br><span class="line">  <span class="attr">tags:</span> <span class="string">/tags/</span> <span class="string">||</span> <span class="string">fa</span> <span class="string">fa-tags</span></span><br><span class="line">  <span class="attr">categories:</span> <span class="string">/categories/</span> <span class="string">||</span> <span class="string">fa</span> <span class="string">fa-th</span></span><br><span class="line">  <span class="attr">about:</span> <span class="string">/about/</span> <span class="string">||</span> <span class="string">fa</span> <span class="string">fa-user</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 代码块</span></span><br><span class="line"><span class="attr">codeblock:</span></span><br><span class="line">  <span class="attr">copy_button:</span></span><br><span class="line">    <span class="attr">enable:</span> <span class="literal">true</span>        <span class="comment"># 技术博客必备</span></span><br><span class="line">    <span class="attr">show_result:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">highlight_theme:</span> <span class="string">night</span> <span class="string">eighties</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 字数统计（需要先装插件，见第八节）</span></span><br><span class="line"><span class="attr">post_meta:</span></span><br><span class="line">  <span class="attr">item_text:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">created_at:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">updated_at:</span></span><br><span class="line">    <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">categories:</span> <span class="literal">true</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 侧栏</span></span><br><span class="line"><span class="attr">sidebar:</span></span><br><span class="line">  <span class="attr">position:</span> <span class="string">left</span></span><br><span class="line">  <span class="attr">display:</span> <span class="string">post</span>         <span class="comment"># 文章页显示侧栏，首页不显示更清爽</span></span><br></pre></td></tr></table></figure>
+
+<p>换成 Butterfly 的话，命令是：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git clone <span class="literal">-b</span> master https://github.com/jerryc127/hexo<span class="literal">-theme-butterfly</span>.git themes/butterfly</span><br><span class="line">npm install hexo<span class="literal">-renderer-pug</span> hexo<span class="literal">-renderer-stylus</span> <span class="literal">--save</span></span><br></pre></td></tr></table></figure>
+
+<p>配置写进 <code>_config.butterfly.yml</code>（Butterfly 自带这个覆盖机制，不用手动复制）。</p>
+<hr>
+<h2 id="六、写文章"><a href="#六、写文章" class="headerlink" title="六、写文章"></a>六、写文章</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo new <span class="string">&quot;用 Hexo 搭博客的完整过程&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>会在 <code>source/_posts/</code> 下生成 <code>用-Hexo-搭博客的完整过程.md</code>，内容：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: 用 Hexo 搭博客的完整过程</span><br><span class="line">date: 2026-12-15 10:00:00</span><br><span class="line">tags:</span><br><span class="line"><span class="bullet">  -</span> Hexo</span><br><span class="line"><span class="bullet">  -</span> 建站</span><br><span class="line">categories:</span><br><span class="line"><span class="section">  - 技术</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line">正文从这里开始……</span><br></pre></td></tr></table></figure>
+
+<p>front-matter 各字段的真实作用：</p>
+<ul>
+<li><code>date</code> 决定排序和归档。写具体时间（<code>2026-12-15 10:00:00</code>），不要只写日期。</li>
+<li><code>tags</code> 和 <code>categories</code> <strong>语义不同</strong>：categories 是层级目录（可以有父子，如 <code>技术/前端</code>），tags 是扁平标签。混用会让归档页很乱。</li>
+<li><code>permalink</code> 手动指定这一篇的 URL，优先级高于 <code>_config.yml</code> 里的规则。</li>
+<li>草稿放 <code>source/_drafts/</code>，<code>hexo server --draft</code> 才能预览，<code>hexo g</code> 不会输出。</li>
+<li><code>updated</code> 不写就取文件修改时间，但 CI 上文件时间是检出时间，会被写成”今天更新”，所以想准确就手写。</li>
+</ul>
+<h3 id="6-1-图片"><a href="#6-1-图片" class="headerlink" title="6.1 图片"></a>6.1 图片</h3><p>Hexo 默认不管理文章图片，三种做法：</p>
+<ol>
+<li><p><strong>最简单</strong>：图丢 <code>source/images/</code>，正文 <code>![](/images/xxx.png)</code>。</p>
+</li>
+<li><p><strong>和文章放一起</strong>：<code>_config.yml</code> 开 <code>post_asset_folder: true</code>，新建文章时会多一个同名文件夹；再在 <code>_config.yml</code> 里加：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">marked:</span></span><br><span class="line">  <span class="attr">prependRoot:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">postAsset:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+
+<p>这样 <code>![](cover.png)</code> 就能自动解析到文章自己的文件夹。<strong>注意这两项必须一起开</strong>，只开 <code>post_asset_folder</code> 图片会 404，这是 Hexo 最经典的坑之一。</p>
+</li>
+<li><p><strong>图床</strong>（长期推荐）：上传到 Cloudflare R2 或任意图床，正文写完整 URL。仓库不会因为几十张截图膨胀，<code>hexo g</code> 也不会越来越慢。</p>
+</li>
+</ol>
+<hr>
+<h2 id="七、本地预览与构建"><a href="#七、本地预览与构建" class="headerlink" title="七、本地预览与构建"></a>七、本地预览与构建</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hexo clean        <span class="comment"># 清缓存和 public，改配置没生效时先跑这个</span></span><br><span class="line">hexo generate     <span class="comment"># 或 hexo g</span></span><br><span class="line">hexo server       <span class="comment"># 或 hexo s，默认 4000 端口</span></span><br></pre></td></tr></table></figure>
+
+<p>一起跑：<code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo s</code>（PowerShell 7 支持 <code>&amp;&amp;</code>）。</p>
+<p><code>hexo clean</code> 解决 90% 的”我明明改了但页面没变”：Hexo 有 <code>db.json</code> 缓存和生成器缓存，删掉主题配置或改 <code>permalink</code> 之后不 clean 就会出现新旧文章混杂。</p>
+<hr>
+<h2 id="八、值得装的插件"><a href="#八、值得装的插件" class="headerlink" title="八、值得装的插件"></a>八、值得装的插件</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">npm install hexo<span class="literal">-generator-searchdb</span> <span class="literal">--save</span>      <span class="comment"># 本地搜索（NexT/Butterfly 都支持）</span></span><br><span class="line">npm install hexo<span class="literal">-word-counter</span> <span class="literal">--save</span>            <span class="comment"># 字数与阅读时长</span></span><br><span class="line">npm install hexo<span class="literal">-abbrlink</span> <span class="literal">--save</span>                <span class="comment"># 短永久链接</span></span><br><span class="line">npm install hexo<span class="literal">-generator-feed</span> <span class="literal">--save</span>          <span class="comment"># RSS</span></span><br><span class="line">npm install hexo<span class="literal">-generator-sitemap</span> <span class="literal">--save</span>       <span class="comment"># sitemap，利于搜索引擎收录</span></span><br><span class="line">npm install hexo<span class="literal">-deployer-git</span> <span class="literal">--save</span>            <span class="comment"># 部署到 GitHub Pages</span></span><br></pre></td></tr></table></figure>
+
+<p>对应配置追加到 <code>_config.yml</code>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 搜索</span></span><br><span class="line"><span class="attr">search:</span></span><br><span class="line">  <span class="attr">path:</span> <span class="string">search.xml</span></span><br><span class="line">  <span class="attr">field:</span> <span class="string">post</span></span><br><span class="line">  <span class="attr">format:</span> <span class="string">html</span></span><br><span class="line">  <span class="attr">limit:</span> <span class="number">10000</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 短链接</span></span><br><span class="line"><span class="attr">abbrlink:</span></span><br><span class="line">  <span class="attr">alg:</span> <span class="string">crc32</span>          <span class="comment"># 生成 8 位十六进制，如 /posts/a1b2c3d4/</span></span><br><span class="line">  <span class="attr">rep:</span> <span class="string">hex</span></span><br><span class="line">  <span class="attr">drafts:</span> <span class="literal">false</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># RSS</span></span><br><span class="line"><span class="attr">feed:</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">atom</span></span><br><span class="line">  <span class="attr">path:</span> <span class="string">atom.xml</span></span><br><span class="line">  <span class="attr">limit:</span> <span class="number">20</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># sitemap</span></span><br><span class="line"><span class="attr">sitemap:</span></span><br><span class="line">  <span class="attr">path:</span> <span class="string">sitemap.xml</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><code>abbrlink</code> 只对<strong>之后新建</strong>的文章生效，已有文章要么手动补 <code>abbrlink:</code> 字段，要么接受新旧链接规则不一致。所以这件事要在写第一篇之前定下来。</p>
+</blockquote>
+<h3 id="8-1-评论"><a href="#8-1-评论" class="headerlink" title="8.1 评论"></a>8.1 评论</h3><ul>
+<li><strong>Twikoo</strong>：国内访问最稳，需要一个部署（Vercel 一键部署，免费）。</li>
+<li><strong>Giscus</strong>：基于 GitHub Discussions，无后端，适合读者是开发者的站。</li>
+<li><strong>Valine</strong>：配置最简单，但依赖 LeanCloud，偶尔抽风。</li>
+</ul>
+<p>NexT 里三者都有现成开关，在 <code>_config.next.yml</code> 找到 <code>comments</code> 段落取消注释填 ID 即可。</p>
+<h3 id="8-2-访问统计"><a href="#8-2-访问统计" class="headerlink" title="8.2 访问统计"></a>8.2 访问统计</h3><p>不想折腾就看<strong>不蒜子</strong>（busuanzi，NexT&#x2F;Butterfly 内置开关，一行配置就有 PV&#x2F;UV）；在意隐私和数据归属就用 <strong>Umami</strong>（自建或云版免费额度够用），在 <code>_config.next.yml</code> 的 <code>vendors</code> 里填 script 地址。</p>
+<hr>
+<h2 id="九、部署"><a href="#九、部署" class="headerlink" title="九、部署"></a>九、部署</h2><h3 id="9-1-方案-A：GitHub-Pages（最省事）"><a href="#9-1-方案-A：GitHub-Pages（最省事）" class="headerlink" title="9.1 方案 A：GitHub Pages（最省事）"></a>9.1 方案 A：GitHub Pages（最省事）</h3><ol>
+<li><p>新建仓库，命名 **<code>yourname.github.io</code>**（这样直接就是根域名），分支 <code>main</code>。</p>
+</li>
+<li><p>在 <code>_config.yml</code> 末尾加：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">deploy:</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">git</span></span><br><span class="line">  <span class="attr">repo:</span> <span class="string">https://github.com/yourname/yourname.github.io.git</span></span><br><span class="line">  <span class="attr">branch:</span> <span class="string">main</span></span><br></pre></td></tr></table></figure>
+</li>
+<li><p>执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>仓库 Settings → Pages，Source 选 <code>main</code> 分支根目录。</p>
+</li>
+</ol>
+<p><strong>这里有个必须知道的机制</strong>：<code>hexo d</code> 是<strong>强制推送</strong> <code>public/</code> 到目标分支（本地缓存在 <code>.deploy_git/</code>）。所以不要在 GitHub 网页上直接改那个分支的文件——下次部署会被整个覆盖。想加 <code>CNAME</code>、<code>robots.txt</code> 这类文件，放在 <code>source/</code> 里让它一起生成。</p>
+<h3 id="9-2-方案-B：Cloudflare-Pages（国内访问更快，推荐）"><a href="#9-2-方案-B：Cloudflare-Pages（国内访问更快，推荐）" class="headerlink" title="9.2 方案 B：Cloudflare Pages（国内访问更快，推荐）"></a>9.2 方案 B：Cloudflare Pages（国内访问更快，推荐）</h3><ol>
+<li><p>把整个源码仓库（不含 <code>public/</code>）推到 GitHub 私有仓库。</p>
+</li>
+<li><p>Cloudflare → Workers &amp; Pages → Create → Pages → Connect to Git。</p>
+</li>
+<li><p>构建设置：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Framework preset</td>
+<td>Hexo</td>
+</tr>
+<tr>
+<td>Build command</td>
+<td><code>npm run build</code>（等价于 <code>hexo generate</code>）</td>
+</tr>
+<tr>
+<td>Build output directory</td>
+<td><code>public</code></td>
+</tr>
+</tbody></table>
+</li>
+<li><p>环境变量加 <code>NODE_VERSION = 20</code>。不设的话构建机可能用很老的 Node，装依赖直接失败，而且报错看不出原因。</p>
+</li>
+<li><p>部署完成后先访问 <code>xxx.pages.dev</code> 确认，再绑域名。</p>
+</li>
+</ol>
+<h3 id="9-3-别把-public-提交进仓库"><a href="#9-3-别把-public-提交进仓库" class="headerlink" title="9.3 别把 public/ 提交进仓库"></a>9.3 别把 <code>public/</code> 提交进仓库</h3><p>建 <code>.gitignore</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">node_modules/</span><br><span class="line">public/</span><br><span class="line">db.json</span><br><span class="line">.deploy_git/</span><br><span class="line">*.log</span><br><span class="line">.DS_Store</span><br><span class="line">Thumbs.db</span><br></pre></td></tr></table></figure>
+
+<p><code>public/</code> 进仓库会让仓库迅速膨胀到几百 MB，而且和 CI 的构建结果冲突，<code>git push</code> 越来越慢。</p>
+<hr>
+<h2 id="十、域名与-HTTPS"><a href="#十、域名与-HTTPS" class="headerlink" title="十、域名与 HTTPS"></a>十、域名与 HTTPS</h2><ol>
+<li>域名在阿里云 &#x2F; 腾讯云 &#x2F; Cloudflare 买，<code>.com</code> 约 60–80 元&#x2F;年。<code>.dev</code> 强制 HTTPS，适合技术站。</li>
+<li>Cloudflare Pages：项目 → Custom domains → 添加 <code>your-domain.com</code> 和 <code>www.your-domain.com</code>，证书自动签发，1–5 分钟生效。</li>
+<li>GitHub Pages：<code>source/CNAME</code> 文件里写一行域名，然后在域名商加 CNAME 记录指向 <code>yourname.github.io</code>；仓库 Settings → Pages 勾选 Enforce HTTPS。</li>
+</ol>
+<p><code>_config.yml</code> 里的 <code>url</code> 必须和最终域名一致，否则 RSS、sitemap、分享卡片里的链接全是错的。</p>
+<hr>
+<h2 id="十一、备案：只有一个判断标准"><a href="#十一、备案：只有一个判断标准" class="headerlink" title="十一、备案：只有一个判断标准"></a>十一、备案：只有一个判断标准</h2><p><strong>服务器托管在哪里。</strong></p>
+<ul>
+<li><strong>GitHub Pages &#x2F; Cloudflare Pages &#x2F; Vercel</strong>：服务器在境外，<strong>不需要备案</strong>，但国内访问速度不稳定，晚高峰可能明显变慢。</li>
+<li><strong>国内服务器或国内 OSS</strong>：必须做 ICP 备案，否则 80&#x2F;443 被拦截。个人备案需身份证、手机核验，周期一般 7–20 个工作日。</li>
+</ul>
+<p>个人备案的实际注意点（各省细则不同，以当地通信管理局为准）：</p>
+<ul>
+<li>网站名称建议用”某某的技术笔记”这类非行业通用词，含”博客””论坛””社区”的容易被驳回。</li>
+<li>不能有经营性内容：广告位、付费专栏、会员注册都不行。</li>
+<li>通过后页脚要放备案号并链接到 <code>beian.miit.gov.cn</code>，会抽查。</li>
+<li>部分省份对域名的持有时间有要求，所以打算长期做就把域名一开始买在国内注册商名下。</li>
+</ul>
+<hr>
+<h2 id="十二、踩坑清单"><a href="#十二、踩坑清单" class="headerlink" title="十二、踩坑清单"></a>十二、踩坑清单</h2><p>按被坑概率排序：</p>
+<ol>
+<li><strong><code>npm install</code> 卡住或超时</strong> → 没换国内源。<code>npm config set registry https://registry.npmmirror.com</code>。</li>
+<li><strong>改了配置页面没变</strong> → 没 <code>hexo clean</code>。Hexo 有 <code>db.json</code> 和生成器缓存，改 <code>permalink</code>、删主题文件后必须清。</li>
+<li><strong>图片全部 404</strong> → 开了 <code>post_asset_folder</code> 但没配 <code>marked.postAsset: true</code>（两项必须成对出现）。</li>
+<li><strong>日期差一天 &#x2F; 归档月份错</strong> → <code>_config.yml</code> 没设 <code>timezone: &#39;Asia/Shanghai&#39;</code>，构建机按 UTC 算。</li>
+<li><strong>中文标题 URL 变成一串 <code>%E4%B8%AD</code></strong> → 用 <code>abbrlink</code> 或手写 <code>permalink</code>，越早改越好。</li>
+<li><strong><code>hexo d</code> 后线上没更新</strong> → 浏览器缓存 &#x2F; GitHub Pages 部署有延迟，或者本地 <code>.deploy_git</code> 状态坏了（删掉它重来）。</li>
+<li><strong>更新主题后配置全丢</strong> → 直接改了 <code>themes/next/_config.yml</code>。应该用项目根目录的 <code>_config.next.yml</code> 覆盖。</li>
+<li><strong><code>Cannot find module &#39;xxx&#39;</code></strong> → 装插件时忘了 <code>--save</code>，或者 <code>node_modules</code> 损坏。删掉 <code>node_modules</code> 和 <code>package-lock.json</code> 重装是最快的解法。</li>
+<li><strong>Node 版本太新导致依赖编译失败</strong> → 换回 20 LTS。用 nvm-windows 管理多版本。</li>
+<li><strong><code>hexo g</code> 越来越慢</strong> → 文章和图都在仓库里，图片改走图床后立刻缓解。</li>
+</ol>
+<hr>
+<h2 id="十三、日常写作流程"><a href="#十三、日常写作流程" class="headerlink" title="十三、日常写作流程"></a>十三、日常写作流程</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hexo new <span class="string">&quot;文章标题&quot;</span>                          <span class="comment"># 1. 新建</span></span><br><span class="line">hexo clean ; hexo s                          <span class="comment"># 2. 本地写、本地看（4000 端口热更新）</span></span><br><span class="line">hexo clean ; hexo g ; hexo d                 <span class="comment"># 3. 构建并部署</span></span><br></pre></td></tr></table></figure>
+
+<p>写个 <code>deploy.ps1</code> 放项目根目录，省得每次敲：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$ErrorActionPreference</span> = <span class="string">&quot;Stop&quot;</span></span><br><span class="line">hexo clean</span><br><span class="line">hexo generate</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$LASTEXITCODE</span> <span class="operator">-ne</span> <span class="number">0</span>) &#123; <span class="built_in">Write-Error</span> <span class="string">&quot;构建失败，已中止&quot;</span>; <span class="keyword">exit</span> <span class="number">1</span> &#125;</span><br><span class="line">git add .</span><br><span class="line">git commit <span class="literal">-m</span> <span class="string">&quot;post: <span class="variable">$</span>(Get-Date -Format &#x27;yyyy-MM-dd HH:mm&#x27;)&quot;</span></span><br><span class="line">git push</span><br><span class="line">hexo deploy</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="十四、比配置更重要：选题"><a href="#十四、比配置更重要：选题" class="headerlink" title="十四、比配置更重要：选题"></a>十四、比配置更重要：选题</h2><p>空博客挂三个月没更新，比没有博客更伤。上线前先攒够 <strong>5 篇</strong>再公开，选题从这三个池子捞：</p>
+<ul>
+<li><strong>你真踩过的坑</strong>：具体到”某次接口联调里 401 和 403 混用的排查过程”。这类文章搜索命中率高，也是面试最容易聊起来的内容。</li>
+<li><strong>读完一本书或一个源码模块的笔记</strong>：不求全，只写”我原来以为 X，实际是 Y”。</li>
+<li><strong>可复现的对比实验</strong>：同一功能两种实现方式的性能、体积、可维护性对比，附代码和数据。</li>
+</ul>
+<p>不建议写：环境安装教程（已有太多且很快过期）、纯 API 罗列（官方文档更好）、没有结论的”学习路线”。</p>
+<hr>
+<h2 id="附录：命令速查"><a href="#附录：命令速查" class="headerlink" title="附录：命令速查"></a>附录：命令速查</h2><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查看版本</td>
+<td><code>hexo -v</code></td>
+</tr>
+<tr>
+<td>初始化站点</td>
+<td><code>hexo init myblog</code></td>
+</tr>
+<tr>
+<td>安装&#x2F;补装依赖</td>
+<td><code>npm install</code></td>
+</tr>
+<tr>
+<td>新建文章</td>
+<td><code>hexo new &quot;标题&quot;</code></td>
+</tr>
+<tr>
+<td>新建草稿</td>
+<td><code>hexo new draft &quot;标题&quot;</code></td>
+</tr>
+<tr>
+<td>清缓存</td>
+<td><code>hexo clean</code></td>
+</tr>
+<tr>
+<td>生成静态文件</td>
+<td><code>hexo generate</code> &#x2F; <code>hexo g</code></td>
+</tr>
+<tr>
+<td>本地预览</td>
+<td><code>hexo server</code> &#x2F; <code>hexo s</code>（含草稿加 <code>--draft</code>）</td>
+</tr>
+<tr>
+<td>指定端口</td>
+<td><code>hexo s -p 5000</code></td>
+</tr>
+<tr>
+<td>部署</td>
+<td><code>hexo deploy</code> &#x2F; <code>hexo d</code></td>
+</tr>
+<tr>
+<td>一条命令走完</td>
+<td><code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code></td>
+</tr>
+<tr>
+<td>更新主题（submodule）</td>
+<td><code>git submodule update --remote themes/next</code></td>
+</tr>
+<tr>
+<td>查看生成耗时</td>
+<td><code>hexo g --debug</code></td>
+</tr>
+</tbody></table>
+
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Hexo</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+
+      
+        <p class="article-more-link">
+          <a class="article-more-a" href="/2026/12/15/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E7%AC%94%E8%AE%B0/">展开全文 >></a>
+        </p>
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
     <article id="post-个人博客笔记" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
@@ -678,6 +1048,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
             <input type="checkbox" q-on="click:toggleTag(e)" q-attr="checked:showTags">
           </label>
           <ul class="article-tag-list" q-show="showTags">
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">Hexo</a>
+              </li>
             
             <div class="clearfix"></div>
           </ul>
