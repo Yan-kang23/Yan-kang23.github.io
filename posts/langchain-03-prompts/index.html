@@ -8,15 +8,15 @@
   <link rel="dns-prefetch" href="https://yan-kang23.github.io">
   <title>LangChain 1.2 入门笔记（三）：消息、提示词模板与结构化输出 | 个人博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="模型能调通了，接下来要解决的是”怎么把话说清楚”和”怎么让模型按格式回话”。前者靠消息机制和提示词模板，后者靠结构化输出。这一篇把两块合在一起讲，因为它们在实战里几乎总是成对出现。">
+  <meta name="description" content="怎么把话说清楚、让模型按格式回话：四类消息的分工与 content_blocks，ChatPromptTemplate 的两种实例化与三种调用，结构化输出的四种模式（重点 Pydantic）以及各家模型的兼容性差异。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LangChain 1.2 入门笔记（三）：消息、提示词模板与结构化输出">
 <meta property="og:url" content="https://yan-kang23.github.io/posts/langchain-03-prompts/index.html">
 <meta property="og:site_name" content="个人博客">
-<meta property="og:description" content="模型能调通了，接下来要解决的是”怎么把话说清楚”和”怎么让模型按格式回话”。前者靠消息机制和提示词模板，后者靠结构化输出。这一篇把两块合在一起讲，因为它们在实战里几乎总是成对出现。">
+<meta property="og:description" content="怎么把话说清楚、让模型按格式回话：四类消息的分工与 content_blocks，ChatPromptTemplate 的两种实例化与三种调用，结构化输出的四种模式（重点 Pydantic）以及各家模型的兼容性差异。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-16T07:32:00.000Z">
-<meta property="article:modified_time" content="2026-12-16T07:42:31.659Z">
+<meta property="article:modified_time" content="2026-12-16T07:48:40.254Z">
 <meta property="article:author" content="Yan-kang">
 <meta property="article:tag" content="LangChain">
 <meta property="article:tag" content="AI">
@@ -178,8 +178,6 @@
     <div class="article-entry" itemprop="articleBody">
       
         <p>模型能调通了，接下来要解决的是”怎么把话说清楚”和”怎么让模型按格式回话”。前者靠消息机制和提示词模板，后者靠结构化输出。这一篇把两块合在一起讲，因为它们在实战里几乎总是成对出现。</p>
-<span id="more"></span>
-
 <blockquote>
 <p>系列目录：<a href="/posts/Langchain-frame/">（一）框架定位与学习路线</a> · <a href="/posts/langchain-02-models/">（二）模型创建与调用</a> · <strong>（三）消息与提示词</strong> · <a href="/posts/langchain-04-tools/">（四）Tools</a> · <a href="/posts/langchain-05-agent/">（五）Agent 与中间件</a> · <a href="/posts/langchain-06-memory-rag/">（六）记忆与 RAG</a></p>
 </blockquote>

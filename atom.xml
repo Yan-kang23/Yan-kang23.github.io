@@ -9,7 +9,7 @@
   <link href="https://yan-kang23.github.io/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, Yan-kang</rights>
   <title>个人博客</title>
-  <updated>2026-12-16T07:42:31.662Z</updated>
+  <updated>2026-12-16T07:48:40.294Z</updated>
   <entry>
     <author>
       <name>Yan-kang</name>
@@ -23,10 +23,10 @@
     <link href="https://yan-kang23.github.io/posts/langchain-06-memory-rag/"/>
     <published>2026-12-16T09:30:00.000Z</published>
     <summary>
-      <![CDATA[<p>最后一篇写两件事：让 Agent “记住”之前说过什么，以及让它能回答知识库里才有答案的问题。前者是上下文记忆，后者是 RAG。它们解决的是同一类焦虑——<strong>模型的脑子里没有你的东西</strong>。</p>]]>
+      <![CDATA[<p>让 Agent 记住前文、能答私有知识：短期记忆用 checkpointer 配 thread_id，再加裁剪、删除、摘要三种治理手段；长期记忆用 store 按 namespace 存；RAG 从加载、切分、向量化、存储到检索生成五步走通，最后讲两者怎么配合。</p>]]>
     </summary>
     <title>LangChain 1.2 入门笔记（六）：上下文记忆与 RAG</title>
-    <updated>2026-12-16T07:42:31.662Z</updated>
+    <updated>2026-12-16T07:48:40.294Z</updated>
   </entry>
   <entry>
     <author>
@@ -40,10 +40,10 @@
     <link href="https://yan-kang23.github.io/posts/langchain-05-agent/"/>
     <published>2026-12-16T08:48:00.000Z</published>
     <summary>
-      <![CDATA[<p>上一篇手写了那个 <code>while True</code> 的工具循环，现在可以删掉了——<code>create_agent</code> 一行就能替掉它。这一篇讲 Agent 怎么建、怎么调、怎么输出结构化结果，以及中间件这个 1.x 最值得学的新机制。</p>]]>
+      <![CDATA[<p>上一篇手写的 while 循环可以删了：create_agent 一行建 Agent，六种 stream_mode 控制输出粒度，response_format 拿结构化结果，重点是 1.x 的中间件——六大内置类别、自定义写法与执行顺序。</p>]]>
     </summary>
     <title>LangChain 1.2 入门笔记（五）：Agent 与中间件</title>
-    <updated>2026-12-16T07:42:31.661Z</updated>
+    <updated>2026-12-16T07:48:40.290Z</updated>
   </entry>
   <entry>
     <author>
@@ -57,10 +57,10 @@
     <link href="https://yan-kang23.github.io/posts/langchain-04-tools/"/>
     <published>2026-12-16T08:05:00.000Z</published>
     <summary>
-      <![CDATA[<p>模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、<code>@tool</code> 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。</p>]]>
+      <![CDATA[<p>工具是 Agent 的零件：模型并不执行函数、只回调用意图，所以这篇从 @tool 的三种描述来源讲起，说清参数 schema 的两套写法、tool_choice 的用法，再手动跑一遍完整工具循环，收尾给五条实战经验。</p>]]>
     </summary>
     <title>LangChain 1.2 入门笔记（四）：Tools，让模型能真正动手</title>
-    <updated>2026-12-16T07:42:31.660Z</updated>
+    <updated>2026-12-16T07:48:40.273Z</updated>
   </entry>
   <entry>
     <author>
@@ -74,10 +74,10 @@
     <link href="https://yan-kang23.github.io/posts/langchain-03-prompts/"/>
     <published>2026-12-16T07:32:00.000Z</published>
     <summary>
-      <![CDATA[<p>模型能调通了，接下来要解决的是”怎么把话说清楚”和”怎么让模型按格式回话”。前者靠消息机制和提示词模板，后者靠结构化输出。这一篇把两块合在一起讲，因为它们在实战里几乎总是成对出现。</p>]]>
+      <![CDATA[<p>怎么把话说清楚、让模型按格式回话：四类消息的分工与 content_blocks，ChatPromptTemplate 的两种实例化与三种调用，结构化输出的四种模式（重点 Pydantic）以及各家模型的兼容性差异。</p>]]>
     </summary>
     <title>LangChain 1.2 入门笔记（三）：消息、提示词模板与结构化输出</title>
-    <updated>2026-12-16T07:42:31.659Z</updated>
+    <updated>2026-12-16T07:48:40.254Z</updated>
   </entry>
   <entry>
     <author>
@@ -91,10 +91,10 @@
     <link href="https://yan-kang23.github.io/posts/langchain-02-models/"/>
     <published>2026-12-16T07:10:00.000Z</published>
     <summary>
-      <![CDATA[<p>模型调用是 LangChain 的地基。这一篇把四件事讲透：怎么创建模型对象、<code>invoke</code> 的三种输入怎么写、返回值里到底有什么、以及流式&#x2F;批量&#x2F;异步怎么用。最后顺手把 LangSmith 接上——后面写 Agent 的时候你会庆幸今天做了这件事。</p>]]>
+      <![CDATA[<p>模型怎么建、怎么调：init_chat_model 与各家专用类的取舍，invoke 的三种输入写法，返回值结构，流式、批量、异步三种跑法，调用失败的兜底，最后把 LangSmith 追踪接上。</p>]]>
     </summary>
     <title>LangChain 1.2 入门笔记（二）：模型的创建与调用</title>
-    <updated>2026-12-16T07:42:31.657Z</updated>
+    <updated>2026-12-16T07:48:40.238Z</updated>
   </entry>
   <entry>
     <author>
@@ -108,11 +108,10 @@
     <link href="https://yan-kang23.github.io/posts/Langchain-frame/"/>
     <published>2026-12-16T06:53:17.000Z</published>
     <summary>
-      <![CDATA[<p>最近在系统学 LangChain，跟着一套 2026 版的课程把十个章节过了一遍。课件是幻灯片，代码夹在图文里、还带行号，直接看很费劲，所以我边学边重写成了能跑的示例，整理成这个系列。</p>
-<p>这一篇先不写代码，把三个问题说清楚：LangChain 到底解决什么问题、v0.3 到 v1.x 改了什么、以及新手该按什么顺序学。后面几篇再逐个模块拆。</p>]]>
+      <![CDATA[<p>LangChain 到底是干什么的、v0.3 到 v1.x 改了什么、装哪个包、四种技术方案怎么选——这篇把框架定位、四大支柱和学习路线一次理清，读完知道该按什么顺序往下学。</p>]]>
     </summary>
     <title>LangChain 1.2 入门笔记（一）：框架定位、版本演进与学习路线</title>
-    <updated>2026-12-16T07:42:31.655Z</updated>
+    <updated>2026-12-16T07:48:40.220Z</updated>
   </entry>
   <entry>
     <author>
@@ -123,12 +122,10 @@
     <link href="https://yan-kang23.github.io/2026/12/15/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E7%AC%94%E8%AE%B0/"/>
     <published>2026-12-15T09:17:11.000Z</published>
     <summary>
-      <![CDATA[<h1 id="用-Hexo-搭一个技术博客：完整笔记"><a href="#用-Hexo-搭一个技术博客：完整笔记" class="headerlink" title="用 Hexo 搭一个技术博客：完整笔记"></a>用 Hexo 搭一个技术博客：完整笔记</h1><blockquote>
-<p>目标：有一个能长期写、维护成本接近零、顺带给简历加分的个人技术站。<br>技术栈：Hexo（Node.js 静态生成）+ GitHub（版本管理）+ Cloudflare Pages &#x2F; GitHub Pages（托管）。<br>成本：0 元起，域名另算。全程约 40 分钟，卡住基本都在装依赖那一步。</p>
-</blockquote>]]>
+      <![CDATA[<p>从零搭一个能长期写的技术站：Hexo 与 Hugo、Astro 的取舍，环境与 npm 源，_config.yml 关键配置，主题与插件（评论、统计、搜索、RSS），GitHub Pages 和 Cloudflare Pages 两套部署，附新增文章与导入已有 Markdown 的六步流程和踩坑清单。</p>]]>
     </summary>
     <title>用 Hexo 搭一个技术博客：完整笔记</title>
-    <updated>2026-12-16T04:57:28.376Z</updated>
+    <updated>2026-12-16T07:48:40.300Z</updated>
   </entry>
   <entry>
     <author>
@@ -139,9 +136,9 @@
     <link href="https://yan-kang23.github.io/2026/12/15/hello-world/"/>
     <published>2026-12-15T09:05:38.973Z</published>
     <summary>
-      <![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>]]>
+      <![CDATA[<p>Hexo 自带的示例文章，演示新建文章、本地预览、生成、部署四条基础命令。留着当模板，也可以直接删掉。</p>]]>
     </summary>
     <title>Hello World</title>
-    <updated>2026-12-16T03:15:50.880Z</updated>
+    <updated>2026-12-16T07:48:47.110Z</updated>
   </entry>
 </feed>

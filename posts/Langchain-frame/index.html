@@ -8,15 +8,15 @@
   <link rel="dns-prefetch" href="https://yan-kang23.github.io">
   <title>LangChain 1.2 入门笔记（一）：框架定位、版本演进与学习路线 | 个人博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="最近在系统学 LangChain，跟着一套 2026 版的课程把十个章节过了一遍。课件是幻灯片，代码夹在图文里、还带行号，直接看很费劲，所以我边学边重写成了能跑的示例，整理成这个系列。 这一篇先不写代码，把三个问题说清楚：LangChain 到底解决什么问题、v0.3 到 v1.x 改了什么、以及新手该按什么顺序学。后面几篇再逐个模块拆。">
+  <meta name="description" content="LangChain 到底是干什么的、v0.3 到 v1.x 改了什么、装哪个包、四种技术方案怎么选——这篇把框架定位、四大支柱和学习路线一次理清，读完知道该按什么顺序往下学。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LangChain 1.2 入门笔记（一）：框架定位、版本演进与学习路线">
 <meta property="og:url" content="https://yan-kang23.github.io/posts/Langchain-frame/index.html">
 <meta property="og:site_name" content="个人博客">
-<meta property="og:description" content="最近在系统学 LangChain，跟着一套 2026 版的课程把十个章节过了一遍。课件是幻灯片，代码夹在图文里、还带行号，直接看很费劲，所以我边学边重写成了能跑的示例，整理成这个系列。 这一篇先不写代码，把三个问题说清楚：LangChain 到底解决什么问题、v0.3 到 v1.x 改了什么、以及新手该按什么顺序学。后面几篇再逐个模块拆。">
+<meta property="og:description" content="LangChain 到底是干什么的、v0.3 到 v1.x 改了什么、装哪个包、四种技术方案怎么选——这篇把框架定位、四大支柱和学习路线一次理清，读完知道该按什么顺序往下学。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-16T06:53:17.000Z">
-<meta property="article:modified_time" content="2026-12-16T07:42:31.655Z">
+<meta property="article:modified_time" content="2026-12-16T07:48:40.220Z">
 <meta property="article:author" content="Yan-kang">
 <meta property="article:tag" content="LangChain">
 <meta property="article:tag" content="AI">
@@ -179,8 +179,6 @@
       
         <p>最近在系统学 LangChain，跟着一套 2026 版的课程把十个章节过了一遍。课件是幻灯片，代码夹在图文里、还带行号，直接看很费劲，所以我边学边重写成了能跑的示例，整理成这个系列。</p>
 <p>这一篇先不写代码，把三个问题说清楚：LangChain 到底解决什么问题、v0.3 到 v1.x 改了什么、以及新手该按什么顺序学。后面几篇再逐个模块拆。</p>
-<span id="more"></span>
-
 <h2 id="一、为什么需要-LangChain"><a href="#一、为什么需要-LangChain" class="headerlink" title="一、为什么需要 LangChain"></a>一、为什么需要 LangChain</h2><h3 id="单一模型的三个硬伤"><a href="#单一模型的三个硬伤" class="headerlink" title="单一模型的三个硬伤"></a>单一模型的三个硬伤</h3><p>直接调大模型 API，你会很快撞到三堵墙：</p>
 <ol>
 <li><strong>知识有截止日期</strong>。模型不知道昨天的新闻、你公司内部的文档、上个月的订单。</li>

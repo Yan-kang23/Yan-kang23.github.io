@@ -8,15 +8,15 @@
   <link rel="dns-prefetch" href="https://yan-kang23.github.io">
   <title>用 Hexo 搭一个技术博客：完整笔记 | 个人博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="用 Hexo 搭一个技术博客：完整笔记 目标：有一个能长期写、维护成本接近零、顺带给简历加分的个人技术站。技术栈：Hexo（Node.js 静态生成）+ GitHub（版本管理）+ Cloudflare Pages &#x2F; GitHub Pages（托管）。成本：0 元起，域名另算。全程约 40 分钟，卡住基本都在装依赖那一步。">
+  <meta name="description" content="从零搭一个能长期写的技术站：Hexo 与 Hugo、Astro 的取舍，环境与 npm 源，_config.yml 关键配置，主题与插件（评论、统计、搜索、RSS），GitHub Pages 和 Cloudflare Pages 两套部署，附新增文章与导入已有 Markdown 的六步流程和踩坑清单。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="用 Hexo 搭一个技术博客：完整笔记">
 <meta property="og:url" content="https://yan-kang23.github.io/2026/12/15/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E7%AC%94%E8%AE%B0/index.html">
 <meta property="og:site_name" content="个人博客">
-<meta property="og:description" content="用 Hexo 搭一个技术博客：完整笔记 目标：有一个能长期写、维护成本接近零、顺带给简历加分的个人技术站。技术栈：Hexo（Node.js 静态生成）+ GitHub（版本管理）+ Cloudflare Pages &#x2F; GitHub Pages（托管）。成本：0 元起，域名另算。全程约 40 分钟，卡住基本都在装依赖那一步。">
+<meta property="og:description" content="从零搭一个能长期写的技术站：Hexo 与 Hugo、Astro 的取舍，环境与 npm 源，_config.yml 关键配置，主题与插件（评论、统计、搜索、RSS），GitHub Pages 和 Cloudflare Pages 两套部署，附新增文章与导入已有 Markdown 的六步流程和踩坑清单。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-15T09:17:11.000Z">
-<meta property="article:modified_time" content="2026-12-16T04:57:28.376Z">
+<meta property="article:modified_time" content="2026-12-16T07:48:40.300Z">
 <meta property="article:author" content="Yan-kang">
 <meta property="article:tag" content="Hexo">
 <meta name="twitter:card" content="summary">
@@ -178,8 +178,6 @@
         <h1 id="用-Hexo-搭一个技术博客：完整笔记"><a href="#用-Hexo-搭一个技术博客：完整笔记" class="headerlink" title="用 Hexo 搭一个技术博客：完整笔记"></a>用 Hexo 搭一个技术博客：完整笔记</h1><blockquote>
 <p>目标：有一个能长期写、维护成本接近零、顺带给简历加分的个人技术站。<br>技术栈：Hexo（Node.js 静态生成）+ GitHub（版本管理）+ Cloudflare Pages &#x2F; GitHub Pages（托管）。<br>成本：0 元起，域名另算。全程约 40 分钟，卡住基本都在装依赖那一步。</p>
 </blockquote>
-<span id="more"></span>
-
 <hr>
 <h2 id="一、为什么是-Hexo"><a href="#一、为什么是-Hexo" class="headerlink" title="一、为什么是 Hexo"></a>一、为什么是 Hexo</h2><p>Hexo 是 Node.js 写的静态博客生成器，2013 年至今仍是中文技术圈用得最多的那一个。它的真实优势不是”快”，而是<strong>主题和插件的丰富度</strong>：NexT、Butterfly、Fluid、安知鱼这些主题开箱就能看，配置项是全中文的，遇到问题搜到的答案大概率是同一套方案。</p>
 <table>
