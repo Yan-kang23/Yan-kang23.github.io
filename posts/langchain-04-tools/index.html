@@ -8,15 +8,15 @@
   <link rel="dns-prefetch" href="https://yan-kang23.github.io">
   <title>LangChain 1.2 入门笔记（四）：Tools，让模型能真正动手 | 个人博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、@tool 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。  系列目录：（一）框架定位与学习路线 · （二）模型创建与调用 · （三）消息与提示词 · （四）Tools · （五）Agent 与中间件 · （六）记忆">
+  <meta name="description" content="模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、@tool 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LangChain 1.2 入门笔记（四）：Tools，让模型能真正动手">
 <meta property="og:url" content="https://yan-kang23.github.io/posts/langchain-04-tools/index.html">
 <meta property="og:site_name" content="个人博客">
-<meta property="og:description" content="模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、@tool 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。  系列目录：（一）框架定位与学习路线 · （二）模型创建与调用 · （三）消息与提示词 · （四）Tools · （五）Agent 与中间件 · （六）记忆">
+<meta property="og:description" content="模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、@tool 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-16T08:05:00.000Z">
-<meta property="article:modified_time" content="2026-12-16T07:15:07.970Z">
+<meta property="article:modified_time" content="2026-12-16T07:42:31.660Z">
 <meta property="article:author" content="Yan-kang">
 <meta property="article:tag" content="LangChain">
 <meta property="article:tag" content="AI">
@@ -178,6 +178,8 @@
     <div class="article-entry" itemprop="articleBody">
       
         <p>模型不能联网、不能查库、不能算数——这些问题靠提示词解决不了，只能给它工具。Tools 是整个 Agent 体系的零件，这一篇把它讲透：工具怎么被模型”看见”、<code>@tool</code> 怎么写、参数 schema 怎么控、以及手动跑一次完整的工具调用循环。</p>
+<span id="more"></span>
+
 <blockquote>
 <p>系列目录：<a href="/posts/Langchain-frame/">（一）框架定位与学习路线</a> · <a href="/posts/langchain-02-models/">（二）模型创建与调用</a> · <a href="/posts/langchain-03-prompts/">（三）消息与提示词</a> · <strong>（四）Tools</strong> · <a href="/posts/langchain-05-agent/">（五）Agent 与中间件</a> · <a href="/posts/langchain-06-memory-rag/">（六）记忆与 RAG</a></p>
 </blockquote>
