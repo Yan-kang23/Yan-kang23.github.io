@@ -30,6 +30,19 @@
     <author>
       <name>Yan-kang</name>
     </author>
+    <category term="笔记" scheme="https://yan-kang23.github.io/categories/%E7%AC%94%E8%AE%B0/"/>
+    <category term="笔记" scheme="https://yan-kang23.github.io/tags/%E7%AC%94%E8%AE%B0/"/>
+    <id>https://yan-kang23.github.io/posts/Mardown-FrontMatter/</id>
+    <link href="https://yan-kang23.github.io/posts/Mardown-FrontMatter/"/>
+    <published>2026-12-17T03:45:10.000Z</published>
+    <summary>Front matter 就是 Markdown 文件最开头的一段元数据（metadata），用三个短横线 --- 作为开始和结束标记，中间写 YAML 格式的键值对。它告诉处理这个文件的工具：&quot;嘿，这篇文章的标题是这个，日期是那个，分类是这些。&quot;</summary>
+    <title>Markdown文件-Front matter：yaml头信息指南</title>
+    <updated>2026-12-17T07:40:08.988Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
     <category term="Langchain" scheme="https://yan-kang23.github.io/categories/Langchain/"/>
     <category term="LangChain" scheme="https://yan-kang23.github.io/tags/LangChain/"/>
     <category term="AI" scheme="https://yan-kang23.github.io/tags/AI/"/>
