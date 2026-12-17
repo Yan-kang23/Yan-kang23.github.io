@@ -10,7 +10,22 @@
   <rights>All rights reserved 2026, Yan-kang</rights>
   <subtitle>记录 AI 与工程实践的学习笔记：LangChain、Agent、RAG，以及建站过程中踩过的坑。</subtitle>
   <title>个人博客</title>
-  <updated>2026-12-16T08:43:22.771Z</updated>
+  <updated>2026-12-17T03:06:08.962Z</updated>
+  <entry>
+    <author>
+      <name>Yan-kang</name>
+    </author>
+    <category term="随笔" scheme="https://yan-kang23.github.io/categories/%E9%9A%8F%E7%AC%94/"/>
+    <category term="随笔" scheme="https://yan-kang23.github.io/tags/%E9%9A%8F%E7%AC%94/"/>
+    <id>https://yan-kang23.github.io/posts/note/</id>
+    <link href="https://yan-kang23.github.io/posts/note/"/>
+    <published>2026-12-17T08:08:10.000Z</published>
+    <summary>
+      <![CDATA[<p>记笔记</p>]]>
+    </summary>
+    <title>笔记</title>
+    <updated>2026-12-17T03:06:08.962Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Yan-kang</name>
@@ -41,21 +56,6 @@
     <summary>上一篇手写的 while 循环可以删了：create_agent 一行建 Agent，六种 stream_mode 控制输出粒度，response_format 拿结构化结果，重点是 1.x 的中间件——六大内置类别、自定义写法与执行顺序。</summary>
     <title>LangChain 1.2 入门笔记（五）：Agent 与中间件</title>
     <updated>2026-12-16T08:43:22.748Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Yan-kang</name>
-    </author>
-    <category term="随笔" scheme="https://yan-kang23.github.io/categories/%E9%9A%8F%E7%AC%94/"/>
-    <category term="随笔" scheme="https://yan-kang23.github.io/tags/%E9%9A%8F%E7%AC%94/"/>
-    <id>https://yan-kang23.github.io/posts/note/</id>
-    <link href="https://yan-kang23.github.io/posts/note/"/>
-    <published>2026-12-16T08:08:10.000Z</published>
-    <summary>
-      <![CDATA[<p>记笔记</p>]]>
-    </summary>
-    <title>笔记</title>
-    <updated>2026-12-16T08:20:47.050Z</updated>
   </entry>
   <entry>
     <author>
